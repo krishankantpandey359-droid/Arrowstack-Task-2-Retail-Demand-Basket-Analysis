@@ -199,7 +199,7 @@ def calculate_association_rules(
     if basket_matrix.empty or basket_matrix.shape[1] < 2:
         all_rules = pd.DataFrame(columns=RULE_COLUMNS)
         return all_rules, all_rules.copy()
-    if not basket_matrix.map(lambda value: isinstance(value, (bool, np.bool_))).all().all():
+    if not all(pd.api.types.is_bool_dtype(dtype) for dtype in basket_matrix.dtypes):
         raise ValueError("basket_matrix must contain boolean values")
     if not all(0 <= value <= 1 for value in (min_support, min_confidence)):
         raise ValueError("min_support and min_confidence must be between 0 and 1")

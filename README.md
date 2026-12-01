@@ -28,6 +28,19 @@ A reproducible Python analysis of the UCI Online Retail transactions. The projec
 | `.github/workflows/project-checks.yml` | Automated notebook execution and validation |
 | `Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey_ppt.pptx` | Project presentation |
 
+## Reusable analysis functions and tests
+
+The notebook calls reusable functions in `src/retail_analysis.py` for transaction cleaning, audit summaries, boolean invoice/product basket construction and directional support/confidence/lift calculations. The functions preserve the raw source DataFrame and keep every eligible UK invoice in the basket support denominator.
+
+Run the helper tests from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+The canonical notebook still uses the official UCI workbook, the existing top-25 product selection and the documented rule thresholds.
+
+
 ## Setup
 
 Python 3.11 is recommended.

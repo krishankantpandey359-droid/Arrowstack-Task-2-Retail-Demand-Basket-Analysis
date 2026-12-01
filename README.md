@@ -1,5 +1,10 @@
 # Retail Demand & Basket Analysis
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/workflows/project-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/workflows/project-checks.yml)
+
+
 A reproducible Python analysis of the UCI Online Retail transactions. The project examines sales patterns, product performance, country contribution and product associations within UK invoices.
 
 **Author:** Srishti Pandey  
@@ -22,6 +27,19 @@ A reproducible Python analysis of the UCI Online Retail transactions. The projec
 | `requirements.txt` | Bounded Python dependencies |
 | `.github/workflows/project-checks.yml` | Automated notebook execution and validation |
 | `Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey_ppt.pptx` | Project presentation |
+
+## Reusable analysis functions and tests
+
+The notebook calls reusable functions in `src/retail_analysis.py` for transaction cleaning, audit summaries, boolean invoice/product basket construction and directional support/confidence/lift calculations. The functions preserve the raw source DataFrame and keep every eligible UK invoice in the basket support denominator.
+
+Run the helper tests from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+The canonical notebook still uses the official UCI workbook, the existing top-25 product selection and the documented rule thresholds.
+
 
 ## Setup
 
@@ -96,7 +114,3 @@ Chen, D. (2015). *Online Retail*. UCI Machine Learning Repository. [https://doi.
 - Basket analysis covers UK invoices and only the 25 most frequently invoiced products.
 - Products appearing in the same invoice do not necessarily cause one another to be purchased.
 - Validate findings on newer data and through controlled business tests before operational use.
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46621428143](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/runs/46621428143). This confirms the configured automated checks for that commit, not every manual or deployment feature.

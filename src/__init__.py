@@ -1,0 +1,1 @@
+"""Reusable retail analysis helpers."""

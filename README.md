@@ -1,5 +1,10 @@
 # Retail Demand & Basket Analysis
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/workflows/project-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/workflows/project-checks.yml)
+
+
 A reproducible Python analysis of the UCI Online Retail transactions. The project examines sales patterns, product performance, country contribution and product associations within UK invoices.
 
 **Author:** Srishti Pandey  
@@ -96,7 +101,3 @@ Chen, D. (2015). *Online Retail*. UCI Machine Learning Repository. [https://doi.
 - Basket analysis covers UK invoices and only the 25 most frequently invoiced products.
 - Products appearing in the same invoice do not necessarily cause one another to be purchased.
 - Validate findings on newer data and through controlled business tests before operational use.
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch workflow run verified on 26 November 2026: [GitHub Actions run #45798876227](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/runs/45798876227). This confirms the configured automated checks, not every manual or deployment feature.

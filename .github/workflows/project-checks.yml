@@ -5,7 +5,7 @@ on:
     branches: ["main", "audit/**", "repair/**"]
   pull_request:
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   execute:
@@ -67,3 +67,17 @@ jobs:
           )
           print(f"Executed {len(cells)} non-empty code cells without errors.")
           PY
+
+      - name: Commit executed notebook outputs to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp "executed_retail.ipynb" "Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey (2).ipynb"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey (2).ipynb"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: save verified notebook execution outputs"
+            git push
+          else
+            echo "Executed notebook outputs are already up to date."
+          fi

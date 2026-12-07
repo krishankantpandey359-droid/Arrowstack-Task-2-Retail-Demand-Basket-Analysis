@@ -5,7 +5,7 @@ on:
     branches: ["main", "audit/**", "repair/**"]
   pull_request:
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   execute:
@@ -68,12 +68,33 @@ jobs:
           print(f"Executed {len(cells)} non-empty code cells without errors.")
           PY
 
-      - name: Commit executed notebook outputs to main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Upload executed notebook
+        uses: actions/upload-artifact@v6
+        with:
+          name: retail-executed-notebook
+          path: executed_retail.ipynb
+          if-no-files-found: error
+          retention-days: 14
+
+
+  commit-notebook:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: execute
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download executed notebook artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: retail-executed-notebook
+          path: artifact
+      - name: Commit verified notebook outputs
         run: |
-          cp "executed_retail.ipynb" "Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey (2).ipynb"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "artifact/executed_retail.ipynb" "Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey (2).ipynb"
           git add "Task_2_Retail_Demand_Basket_Analysis_Srishti_Pandey (2).ipynb"
           if ! git diff --cached --quiet; then
             git commit -m "chore: save verified notebook execution outputs"

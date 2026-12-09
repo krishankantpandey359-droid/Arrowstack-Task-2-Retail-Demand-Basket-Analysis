@@ -116,6 +116,6 @@ Chen, D. (2015). *Online Retail*. UCI Machine Learning Repository. [https://doi.
 - Validate findings on newer data and through controlled business tests before operational use.
 
 
-## Latest GitHub Actions validation
+## GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #46626988647](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/runs/46626988647). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/Arrowstack-Task-2-Retail-Demand-Basket-Analysis/actions/workflows/project-checks.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
